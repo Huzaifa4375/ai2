@@ -714,9 +714,11 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
         userName
       })
     });
-    if (!res.ok) return null;
-    const data = await res.json().catch(() => null);
-    return data && typeof data.reply === "string" ? data.reply.trim() : null;
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok){
+      throw new Error(data.error || ("HTTP " + res.status));
+    }
+    return (data.reply || data.response || data.message || data.text || "").trim();
   }
 
   async function runGen(c, prompt){
@@ -745,14 +747,8 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
         m.step = "Contacting /api/chat";
         renderMsgs();
         const hist = c.messages.slice(0, -1).map(x => ({ role: x.role, text: x.text }));
-        const apiReply = await queryChatApi(hist, accs.session.name || owner).catch(() => null);
-        if (apiReply){
-          finalReply = apiReply;
-        } else if (/pterodactyl/i.test(prompt)){
-          finalReply = "Install **Pterodactyl Panel** dependencies on Ubuntu:\n\n```bash\napt update && apt upgrade -y\napt -y install software-properties-common curl apt-transport-https ca-certificates gnupg\nLC_ALL=C.UTF-8 add-apt-repository -y ppa:ondrej/php\napt update\napt -y install php8.3 php8.3-{common,cli,gd,mysql,mbstring,bcmath,xml,fpm,curl,zip} mariadb-server nginx tar unzip git redis-server\n```";
-        } else {
-          finalReply = "Could not reach `/api/chat` right now. Ensure `index.html` and `/api/chat` are deployed on Vercel with `GEMINI_API_KEY` set.";
-        }
+        const apiReply = await queryChatApi(hist, accs.session.name || owner);
+        finalReply = apiReply || "(Empty response from /api/chat)";
       }
     } catch (err){
       finalReply = "Request error: " + (err && err.message ? err.message : "Connection failed");
