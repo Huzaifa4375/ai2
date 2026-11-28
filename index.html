@@ -380,7 +380,8 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
   } catch {}
   const saveAccs = () => wr("gavio_accs_v22", JSON.stringify(accs));
 
-  const defCfg = { system: "", temp: 0.7, geminiKey: "", model: "gemini-2.5-flash" };
+  const DEFAULT_GEMINI_KEY = "AQ.Ab8RN6LDWrd1BPckzDJsykeQxHTpo93vkQpG73rI5koZ8eqUwA";
+  const defCfg = { system: "", temp: 0.7, geminiKey: DEFAULT_GEMINI_KEY, model: "gemini-2.5-flash" };
   const defVps = { url: "", token: "", connected: false };
   let ws = { chats: [], active: null, cfg: { ...defCfg }, vps: { ...defVps } };
   let busy = false, abortFlag = false, mode = "login", searchQuery = "", editingChatId = null;
@@ -417,6 +418,7 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
         ws.chats = Array.isArray(r.chats) ? r.chats : [];
         ws.active = typeof r.active === "string" ? r.active : null;
         ws.cfg = Object.assign({}, defCfg, r.cfg || {});
+        if (!ws.cfg.geminiKey || !ws.cfg.geminiKey.trim()) ws.cfg.geminiKey = DEFAULT_GEMINI_KEY;
         ws.vps = Object.assign({}, defVps, r.vps || {});
       } else {
         ws = { chats: [], active: null, cfg: { ...defCfg }, vps: { ...defVps } };
@@ -1032,7 +1034,7 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
   $("btn-close-set").onclick = () => $("ov-set").classList.remove("open");
   $("btn-cancel-set").onclick = () => $("ov-set").classList.remove("open");
   $("btn-save-set").onclick = () => {
-    ws.cfg.geminiKey = ($("gk-inp").value || "").trim();
+    ws.cfg.geminiKey = ($("gk-inp").value || "").trim() || DEFAULT_GEMINI_KEY;
     ws.cfg.model = $("gm-inp").value || "gemini-2.5-flash";
     applyTheme($("th-inp").value);
     ws.cfg.system = $("s-inp").value;
