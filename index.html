@@ -21,21 +21,22 @@
 html,body{height:100%;margin:0;background:var(--bg);color:var(--txt)}
 body{font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;overflow:hidden}
 button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer;transition:background-color .15s,border-color .15s,transform .1s}
+button{cursor:pointer;transition:background-color .15s,border-color .15s,transform .1s,box-shadow .15s}
 button:active{transform:scale(.98)}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @keyframes rot{to{transform:rotate(360deg)}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(99,102,241,.28)}50%{box-shadow:0 0 0 5px rgba(99,102,241,0)}}
 
 #auth{
   position:fixed;inset:0;z-index:999;
-  background:radial-gradient(600px 280px at 50% 0%,rgba(99,102,241,.2),transparent),var(--bg);
+  background:radial-gradient(640px 300px at 50% 0%,rgba(99,102,241,.22),transparent),var(--bg);
   display:none;align-items:center;justify-content:center;padding:16px;
 }
 #auth.show{display:flex}
 .acard{
-  width:min(400px,100%);background:var(--panel);border:1px solid var(--line);
+  width:min(410px,100%);background:var(--panel);border:1px solid var(--line);
   border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;
   box-shadow:0 24px 60px rgba(0,0,0,.45);
 }
@@ -60,7 +61,7 @@ button:active{transform:scale(.98)}
 
 #ws{display:flex;width:100%;height:100%}
 #ws.hide{display:none}
-#side{width:272px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0}
+#side{width:274px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0}
 .s-head{padding:15px 14px 8px;display:flex;align-items:center;gap:10px}
 .s-head span{font-weight:700;font-size:18px}
 #new-c{margin:8px 12px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:space-between;font-size:13.5px}
@@ -76,10 +77,19 @@ button:active{transform:scale(.98)}
 .c-row .pick{flex:1;min-width:0;padding:8px 0;border:0;background:none;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
 .c-row .ren,.c-row .del{border:0;background:none;color:var(--mut);padding:4px 6px;border-radius:6px;font-size:12px}
 .c-ren-inp{flex:1;min-width:0;margin:4px 4px 4px 0;padding:4px 7px;border-radius:6px;border:1px solid var(--acc2);background:var(--bg);font-size:13px}
-.s-foot{padding:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+.s-foot{padding:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
 .s-foot button{width:100%;padding:8px 10px;border-radius:9px;border:0;background:none;display:flex;align-items:center;gap:9px;text-align:left;color:var(--mut);font-size:13.5px}
 .s-foot button:hover{background:var(--panel);color:var(--txt)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--mut);flex-shrink:0}
+.s-vps-card{
+  background:linear-gradient(135deg,rgba(99,102,241,.14),rgba(16,185,129,.12)) !important;
+  border:1px solid rgba(99,102,241,.35) !important;
+  color:var(--txt) !important;font-weight:600;
+}
+.s-vps-card.live{
+  background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(99,102,241,.1)) !important;
+  border-color:rgba(16,185,129,.45) !important;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc2);flex-shrink:0}
 .dot.on{background:var(--mint);box-shadow:0 0 8px var(--mint)}
 .av{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--mint));color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0}
 .u-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--txt);font-weight:500}
@@ -88,14 +98,41 @@ button:active{transform:scale(.98)}
 header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
 #m-btn{display:none;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:5px 10px}
 #c-title{font-weight:600;font-size:14.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.h-btn{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
-#m-pill{font:12px ui-monospace,monospace;color:var(--mint);background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);border-radius:999px;padding:3px 11px}
+
+.vps-cta{
+  border:1px solid rgba(99,102,241,.45);
+  background:linear-gradient(135deg,rgba(99,102,241,.18),rgba(16,185,129,.14));
+  color:var(--txt);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:600;
+  display:inline-flex;align-items:center;gap:7px;animation:pulseGlow 2.8s infinite;
+}
+.vps-cta:hover{border-color:var(--acc2);transform:translateY(-1px)}
+.vps-cta.live{
+  border-color:rgba(16,185,129,.5);
+  background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(99,102,241,.12));
+  animation:none;
+}
+.h-btn{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+#api-pill{
+  border:1px solid rgba(16,185,129,.35);background:rgba(16,185,129,.1);color:var(--mint);
+  border-radius:999px;padding:5px 11px;font:12px ui-monospace,monospace;font-weight:600;
+}
+#api-pill.warn{border-color:rgba(251,113,133,.45);background:rgba(251,113,133,.12);color:var(--err)}
 
 #scroll{flex:1;overflow-y:auto}
 .col{max-width:780px;margin:0 auto;padding:24px 20px 14px}
-.empty{padding-top:6vh;animation:fadeUp .2s ease}
+.empty{padding-top:5vh;animation:fadeUp .2s ease}
 .empty h1{margin:0 0 8px;font-size:clamp(26px,4vw,36px)}
-.empty p{margin:0 0 20px;color:var(--mut);max-width:56ch}
+.empty p{margin:0 0 18px;color:var(--mut);max-width:58ch}
+
+.vps-hero{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:15px 18px;border-radius:16px;margin-bottom:18px;
+  background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(16,185,129,.11));
+  border:1px solid rgba(99,102,241,.38);
+}
+.vps-hero strong{display:block;font-size:14.5px;margin-bottom:2px}
+.vps-hero span{font-size:12.5px;color:var(--mut)}
+
 .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .chip{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:13px 15px;font-size:13.5px;text-align:left}
 .chip:hover{border-color:var(--acc2);background:var(--panel2)}
@@ -129,7 +166,7 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
 
 .ov{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
 .ov.open{display:flex}
-.mcard{width:min(490px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;margin:auto}
+.mcard{width:min(510px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;margin:auto}
 .mcard h2{margin:0;font-size:18px;display:flex;justify-content:space-between;align-items:center}
 .mcard label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500}
 .mcard small{color:var(--mut);font-weight:400;font-size:12px;line-height:1.45}
@@ -144,7 +181,7 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
   #side{position:fixed;inset:0 auto 0 0;z-index:30;transform:translateX(-100%);transition:transform .2s}
   #side.open{transform:none}
   #m-btn{display:block}
-  #m-pill,#new-c kbd{display:none}
+  #api-pill,#new-c kbd{display:none}
 }
 </style>
 </head>
@@ -156,7 +193,7 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
       <div class="brand-l"><div class="badge">G</div><h1>Gavio AI</h1></div>
       <button type="button" class="b2" style="padding:4px 10px;font-size:12px" id="btn-auth-theme">Theme</button>
     </div>
-    <p class="sub">Sign in or register to access your isolated workspace and VPS bridge.</p>
+    <p class="sub">Sign in or register to access your isolated workspace and VPS terminal.</p>
     <div class="tabs">
       <button type="button" class="tbtn on" id="tab-in">Sign In</button>
       <button type="button" class="tbtn" id="tab-up">Register</button>
@@ -189,9 +226,9 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
     </div>
     <div id="c-list"></div>
     <div class="s-foot">
-      <button type="button" id="btn-side-vps"><span class="dot" id="s-vps-dot"></span><span id="s-vps-lbl">VPS Bridge</span></button>
+      <button type="button" id="btn-side-vps" class="s-vps-card"><span class="dot" id="s-vps-dot"></span><span id="s-vps-lbl">Connect to Your VPS</span></button>
       <button type="button" id="btn-side-prof"><span class="av" id="s-av">U</span><span class="u-nm" id="s-nm">Account</span></button>
-      <button type="button" id="btn-side-set">Settings</button>
+      <button type="button" id="btn-side-set">AI &amp; API Settings</button>
       <button type="button" id="btn-side-out" style="color:var(--err)">Sign out</button>
     </div>
   </aside>
@@ -200,17 +237,17 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
     <header>
       <button type="button" id="m-btn">Menu</button>
       <div id="c-title">New chat</div>
-      <button type="button" class="h-btn" id="btn-hdr-vps"><span class="dot" id="h-vps-dot"></span><span id="h-vps-txt">VPS: Off</span></button>
+      <button type="button" class="vps-cta" id="btn-hdr-vps"><span class="dot" id="h-vps-dot"></span><span id="h-vps-txt">Connect to Your VPS</span></button>
       <button type="button" class="h-btn" id="theme-btn">Light Mode</button>
-      <span id="m-pill">/api/chat</span>
+      <button type="button" id="api-pill" title="Configure Gemini API Key or Backend">Gemini API</button>
     </header>
     <div id="scroll"><div class="col" id="msgs"></div></div>
     <div class="comp">
       <div class="cbox">
-        <textarea id="inp" rows="1" placeholder="Ask anything or run /vps uptime ..."></textarea>
+        <textarea id="inp" rows="1" placeholder="Ask Gavio AI anything, or run /vps uptime ..."></textarea>
         <button type="button" id="send" class="dim">↑</button>
       </div>
-      <div class="hint">Prefix commands with <code>/vps</code> when connected · Enter to send</div>
+      <div class="hint">Type <code>/vps &lt;command&gt;</code> to control your server · Enter to send</div>
     </div>
   </div>
 </div>
@@ -218,52 +255,68 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
 <!-- VPS Connection Modal -->
 <div class="ov" id="ov-vps">
   <div class="mcard">
-    <h2><span>VPS Connection Bridge</span><button type="button" class="b2" style="padding:3px 9px" id="btn-close-vps">x</button></h2>
-    <small>Connect your VPS bridge endpoint (HTTPS URL or reverse-proxy route) to run <code>/vps &lt;command&gt;</code> directly from Gavio AI chat.</small>
+    <h2><span>Connect to Your VPS</span><button type="button" class="b2" style="padding:3px 9px" id="btn-close-vps">x</button></h2>
+    <small>Link your Ubuntu/Debian VPS to run live shell commands (<code>/vps uptime</code>, <code>/vps df -h</code>, Docker, Pterodactyl) straight from chat.</small>
 
-    <label>VPS Bridge URL
+    <label>VPS Endpoint URL
       <input id="vps-url" type="url" placeholder="https://vps.yourdomain.com">
     </label>
 
-    <label>Bridge Secret Token
-      <input id="vps-tok" type="password" placeholder="Paste your VPS bridge token">
+    <label>VPS Secret Token
+      <input id="vps-tok" type="password" placeholder="Your secret bridge token">
     </label>
 
     <div class="sbox">
-      <span id="vps-stat">Status: Not connected</span>
-      <button type="button" class="b2" style="padding:4px 10px;font-size:12px" id="btn-vps-test">Test Ping</button>
+      <span id="vps-stat">Ready to connect your server</span>
+      <button type="button" class="b2" style="padding:4px 10px;font-size:12px" id="btn-vps-test">Test Connection</button>
     </div>
 
-    <small>Minimal Node.js listener for your VPS (run behind HTTPS/Caddy/Nginx):</small>
+    <small>One-line VPS agent (run on your server behind HTTPS / Caddy / Nginx):</small>
     <div class="cmd-prev" id="vps-snippet"></div>
 
     <div class="mrow">
-      <button type="button" class="b2" id="btn-copy-snip">Copy Server Snippet</button>
+      <button type="button" class="b2" id="btn-copy-snip">Copy VPS Agent</button>
       <button type="button" class="b2" id="btn-vps-disc" style="color:var(--err)">Disconnect</button>
-      <button type="button" class="b1" id="btn-vps-save">Save & Connect</button>
+      <button type="button" class="b1" id="btn-vps-save">Connect VPS</button>
     </div>
   </div>
 </div>
 
-<!-- Settings Modal -->
+<!-- Settings & Direct API Key Modal -->
 <div class="ov" id="ov-set">
   <div class="mcard">
-    <h2><span>Settings</span><button type="button" class="b2" style="padding:3px 9px" id="btn-close-set">x</button></h2>
+    <h2><span>AI &amp; API Settings</span><button type="button" class="b2" style="padding:3px 9px" id="btn-close-set">x</button></h2>
+    <small>If <code>/api/chat</code> is not deployed on this host (404), paste your Gemini API key below so Gavio AI talks directly to Google Gemini from your browser.</small>
+
+    <label>Direct Gemini API Key (Fixes 404 on static hosting)
+      <input id="gk-inp" type="password" placeholder="AIzaSy...">
+    </label>
+
+    <label>Gemini Model
+      <select id="gm-inp">
+        <option value="gemini-2.5-flash">gemini-2.5-flash (Fast &amp; Smart)</option>
+        <option value="gemini-2.5-pro">gemini-2.5-pro (Deep Reasoning)</option>
+      </select>
+    </label>
+
     <label>Appearance
       <select id="th-inp">
         <option value="dark">Dark Mode</option>
         <option value="light">Light Mode</option>
       </select>
     </label>
+
     <label>System Prompt
       <textarea id="s-inp" rows="2" placeholder="Optional instructions for Gavio AI..."></textarea>
     </label>
+
     <label>Temperature <small id="t-val">0.7</small>
       <input id="t-inp" type="range" min="0" max="2" step="0.1" value="0.7">
     </label>
+
     <div class="mrow">
       <button type="button" class="b2" id="btn-cancel-set">Cancel</button>
-      <button type="button" class="b1" id="btn-save-set">Save</button>
+      <button type="button" class="b1" id="btn-save-set">Save Settings</button>
     </div>
   </div>
 </div>
@@ -279,7 +332,7 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
         <div id="p-em" style="color:var(--mut);font-size:13px">user@example.com</div>
       </div>
     </div>
-    <small>Chats, VPS credentials, and settings are isolated per signed-in user.</small>
+    <small>Chats, API keys, and VPS credentials are isolated per signed-in user.</small>
     <div class="mrow">
       <button type="button" class="b2" id="btn-prof-out" style="color:var(--err);border-color:var(--err)">Sign out</button>
     </div>
@@ -312,41 +365,48 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
   function applyTheme(t){
     const m = t === "light" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", m);
-    wr("gavio_th_v20", m);
+    wr("gavio_th_v22", m);
     $("theme-btn").textContent = m === "dark" ? "Light Mode" : "Dark Mode";
   }
-  applyTheme(rd("gavio_th_v20") || "dark");
+  applyTheme(rd("gavio_th_v22") || "dark");
 
   let accs = { users: {}, session: null };
   try {
-    const p = JSON.parse(rd("gavio_accs_v20") || "null");
+    const p = JSON.parse(rd("gavio_accs_v22") || "null");
     if (p && typeof p === "object"){
       accs.users = p.users || {};
       if (p.session && p.session.email) accs.session = p.session;
     }
   } catch {}
-  const saveAccs = () => wr("gavio_accs_v20", JSON.stringify(accs));
+  const saveAccs = () => wr("gavio_accs_v22", JSON.stringify(accs));
 
-  const defCfg = { system: "", temp: 0.7 };
-  const defVps = { url: "", token: "", connected: false, label: "" };
+  const defCfg = { system: "", temp: 0.7, geminiKey: "", model: "gemini-2.5-flash" };
+  const defVps = { url: "", token: "", connected: false };
   let ws = { chats: [], active: null, cfg: { ...defCfg }, vps: { ...defVps } };
   let busy = false, abortFlag = false, mode = "login", searchQuery = "", editingChatId = null;
 
-  const uKey = em => "gavio_u20_" + encodeURIComponent(String(em).trim().toLowerCase());
+  const uKey = em => "gavio_u22_" + encodeURIComponent(String(em).trim().toLowerCase());
 
-  function syncVpsBadges(){
-    const on = Boolean(ws.vps && ws.vps.connected && ws.vps.url);
-    $("h-vps-dot").classList.toggle("on", on);
-    $("s-vps-dot").classList.toggle("on", on);
-    if (on){
+  function syncBadges(){
+    const vpsOn = Boolean(ws.vps && ws.vps.connected && ws.vps.url);
+    $("h-vps-dot").classList.toggle("on", vpsOn);
+    $("s-vps-dot").classList.toggle("on", vpsOn);
+    $("btn-hdr-vps").classList.toggle("live", vpsOn);
+    $("btn-side-vps").classList.toggle("live", vpsOn);
+
+    if (vpsOn){
       let host = ws.vps.url;
       try { host = new URL(ws.vps.url).hostname; } catch {}
-      $("h-vps-txt").textContent = "VPS: " + host;
-      $("s-vps-lbl").textContent = "VPS (" + host + ")";
+      $("h-vps-txt").textContent = "VPS Connected · " + host;
+      $("s-vps-lbl").textContent = "VPS Connected (" + host + ")";
     } else {
-      $("h-vps-txt").textContent = "VPS: Off";
-      $("s-vps-lbl").textContent = "VPS Bridge";
+      $("h-vps-txt").textContent = "Connect to Your VPS";
+      $("s-vps-lbl").textContent = "Connect to Your VPS";
     }
+
+    const hasDirectKey = Boolean((ws.cfg.geminiKey || "").trim());
+    $("api-pill").classList.remove("warn");
+    $("api-pill").textContent = hasDirectKey ? "Gemini Direct" : "/api/chat";
   }
 
   function loadWs(){
@@ -364,13 +424,13 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
     } catch {
       ws = { chats: [], active: null, cfg: { ...defCfg }, vps: { ...defVps } };
     }
-    syncVpsBadges();
+    syncBadges();
   }
 
   function saveWs(){
     if (!accs.session) return;
     wr(uKey(accs.session.email), JSON.stringify(ws));
-    syncVpsBadges();
+    syncBadges();
   }
 
   function applyAuth(){
@@ -582,14 +642,34 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
       const h1 = document.createElement("h1");
       h1.textContent = "Hello, " + fn;
       const p = document.createElement("p");
-      p.textContent = "Ask Gavio AI anything, or connect your VPS Bridge in the sidebar to run /vps commands.";
+      p.textContent = "Ask Gavio AI anything, or connect your VPS to run live terminal commands directly from chat.";
+      wrap.append(h1, p);
+
+      if (!ws.vps.connected){
+        const hero = document.createElement("div");
+        hero.className = "vps-hero";
+        const info = document.createElement("div");
+        const st = document.createElement("strong");
+        st.textContent = "Connect to Your VPS";
+        const sub = document.createElement("span");
+        sub.textContent = "Run /vps uptime, Docker, or server diagnostics right inside Gavio AI.";
+        info.append(st, sub);
+        const cta = document.createElement("button");
+        cta.type = "button";
+        cta.className = "b1";
+        cta.textContent = "Connect Server →";
+        cta.onclick = openVpsModal;
+        hero.append(info, cta);
+        wrap.appendChild(hero);
+      }
+
       const grid = document.createElement("div");
       grid.className = "chips";
       for (const sample of [
         "/vps uptime",
         "/vps df -h && free -m",
         "How to install Pterodactyl Panel on Ubuntu with all commands",
-        "Write a Node.js /api/chat serverless handler for Gemini"
+        "Write a Node.js /api/chat handler for Gemini"
       ]){
         const btn = document.createElement("button");
         btn.type = "button";
@@ -598,7 +678,7 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
         btn.onclick = () => sendMsg(sample);
         grid.appendChild(btn);
       }
-      wrap.append(h1, p, grid);
+      wrap.appendChild(grid);
       box.appendChild(wrap);
       return;
     }
@@ -686,7 +766,8 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
 
   async function execVpsCmd(cmd){
     if (!ws.vps || !ws.vps.connected || !ws.vps.url){
-      return "VPS Bridge is not connected yet. Click **VPS Bridge** in the sidebar to enter your VPS URL and secret token.";
+      openVpsModal();
+      return "Connect your VPS first using the **Connect to Your VPS** panel, then run `/vps " + cmd + "`.";
     }
     const base = ws.vps.url.replace(/\/+$/, "");
     const res = await fetch(base + "/exec", {
@@ -703,7 +784,46 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
     return "```\n$ " + cmd + "\n" + out + "\n```";
   }
 
-  async function queryChatApi(history, userName){
+  async function callDirectGemini(history, apiKey){
+    const model = ws.cfg.model || "gemini-2.5-flash";
+    const contents = history
+      .filter(m => m && typeof m.text === "string" && m.text.trim())
+      .slice(-16)
+      .map(m => ({
+        role: m.role === "assistant" ? "model" : "user",
+        parts: [{ text: m.text }]
+      }));
+
+    const payload = {
+      contents,
+      generationConfig: { temperature: Number(ws.cfg.temp) || 0.7 }
+    };
+    if ((ws.cfg.system || "").trim()){
+      payload.systemInstruction = { parts: [{ text: ws.cfg.system.trim() }] };
+    }
+
+    const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok){
+      throw new Error(data?.error?.message || ("Gemini API HTTP " + res.status));
+    }
+    const parts = data?.candidates?.[0]?.content?.parts || [];
+    return parts.map(p => p.text || "").join("").trim();
+  }
+
+  async function queryAi(history, userName, setStep){
+    const directKey = (ws.cfg.geminiKey || "").trim();
+    if (directKey){
+      setStep("Calling Gemini API");
+      return await callDirectGemini(history, directKey);
+    }
+
+    setStep("Contacting /api/chat");
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -714,6 +834,14 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
         userName
       })
     });
+
+    if (res.status === 404){
+      $("api-pill").classList.add("warn");
+      $("api-pill").textContent = "Add Gemini Key";
+      openSettingsModal();
+      throw new Error("This host returned 404 for /api/chat. Paste your Gemini API key in AI & API Settings (just opened) to chat immediately.");
+    }
+
     const data = await res.json().catch(() => ({}));
     if (!res.ok){
       throw new Error(data.error || ("HTTP " + res.status));
@@ -727,7 +855,7 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
     const m = c.messages[c.messages.length - 1];
     const isVps = /^\/vps(\s|$)/i.test(prompt.trim());
     m.text = "";
-    m.step = isVps ? "Connecting to VPS bridge" : "Thinking";
+    m.step = isVps ? "Connecting to VPS" : "Thinking";
     abortFlag = false;
     busy = true;
     renderAll();
@@ -744,14 +872,12 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
           finalReply = await execVpsCmd(cmd);
         }
       } else {
-        m.step = "Contacting /api/chat";
-        renderMsgs();
         const hist = c.messages.slice(0, -1).map(x => ({ role: x.role, text: x.text }));
-        const apiReply = await queryChatApi(hist, accs.session.name || owner);
-        finalReply = apiReply || "(Empty response from /api/chat)";
+        const apiReply = await queryAi(hist, accs.session.name || owner, s => { m.step = s; renderMsgs(); });
+        finalReply = apiReply || "(Empty response)";
       }
     } catch (err){
-      finalReply = "Request error: " + (err && err.message ? err.message : "Connection failed");
+      finalReply = err && err.message ? err.message : "Connection failed";
     }
 
     const chunks = finalReply.match(/.{1,12}/gs) || [finalReply];
@@ -824,7 +950,23 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
   ].join("\n");
   $("vps-snippet").textContent = vpsServerCode;
 
-  // Bind UI controls
+  function openVpsModal(){
+    $("vps-url").value = ws.vps.url || "";
+    $("vps-tok").value = ws.vps.token || "";
+    $("vps-stat").textContent = ws.vps.connected ? "Connected to " + ws.vps.url : "Ready to connect your server";
+    $("ov-vps").classList.add("open");
+  }
+
+  function openSettingsModal(){
+    $("gk-inp").value = ws.cfg.geminiKey || "";
+    $("gm-inp").value = ws.cfg.model || "gemini-2.5-flash";
+    $("th-inp").value = document.documentElement.getAttribute("data-theme") || "dark";
+    $("s-inp").value = ws.cfg.system || "";
+    $("t-inp").value = ws.cfg.temp ?? 0.7;
+    $("t-val").textContent = $("t-inp").value;
+    $("ov-set").classList.add("open");
+  }
+
   $("btn-auth-theme").onclick = () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
   $("theme-btn").onclick = () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
   $("tab-in").onclick = () => setAuthTab("login");
@@ -849,30 +991,24 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
     searchQuery = ""; $("c-search").value = ""; $("c-clear").classList.remove("show"); renderList();
   };
 
-  function openVpsModal(){
-    $("vps-url").value = ws.vps.url || "";
-    $("vps-tok").value = ws.vps.token || "";
-    $("vps-stat").textContent = ws.vps.connected ? "Status: Connected (" + ws.vps.url + ")" : "Status: Not connected";
-    $("ov-vps").classList.add("open");
-  }
   $("btn-side-vps").onclick = openVpsModal;
   $("btn-hdr-vps").onclick = openVpsModal;
   $("btn-close-vps").onclick = () => $("ov-vps").classList.remove("open");
   $("btn-copy-snip").onclick = () => {
     if (navigator.clipboard) navigator.clipboard.writeText(vpsServerCode);
     $("btn-copy-snip").textContent = "Copied!";
-    setTimeout(() => { $("btn-copy-snip").textContent = "Copy Server Snippet"; }, 1200);
+    setTimeout(() => { $("btn-copy-snip").textContent = "Copy VPS Agent"; }, 1200);
   };
   $("btn-vps-test").onclick = async () => {
     const url = ($("vps-url").value || "").trim().replace(/\/+$/, "");
     const tok = ($("vps-tok").value || "").trim();
-    if (!url){ $("vps-stat").textContent = "Enter a VPS URL first."; return; }
-    $("vps-stat").textContent = "Pinging...";
+    if (!url){ $("vps-stat").textContent = "Enter your VPS URL first."; return; }
+    $("vps-stat").textContent = "Testing connection...";
     try {
       const res = await fetch(url + "/ping", { headers: { "x-bridge-token": tok } });
-      $("vps-stat").textContent = res.ok ? "Ping OK! Ready to save." : "Ping returned HTTP " + res.status;
+      $("vps-stat").textContent = res.ok ? "Connected! Click Connect VPS to save." : "Server returned HTTP " + res.status;
     } catch {
-      $("vps-stat").textContent = "Ping failed (check HTTPS & CORS).";
+      $("vps-stat").textContent = "Could not reach VPS (check HTTPS & CORS).";
     }
   };
   $("btn-vps-save").onclick = () => {
@@ -882,23 +1018,22 @@ header{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1
     ws.vps = { url, token: tok, connected: true };
     saveWs();
     $("ov-vps").classList.remove("open");
+    renderMsgs();
   };
   $("btn-vps-disc").onclick = () => {
     ws.vps = { ...defVps };
     saveWs();
     $("ov-vps").classList.remove("open");
+    renderMsgs();
   };
 
-  $("btn-side-set").onclick = () => {
-    $("th-inp").value = document.documentElement.getAttribute("data-theme") || "dark";
-    $("s-inp").value = ws.cfg.system || "";
-    $("t-inp").value = ws.cfg.temp ?? 0.7;
-    $("t-val").textContent = $("t-inp").value;
-    $("ov-set").classList.add("open");
-  };
+  $("api-pill").onclick = openSettingsModal;
+  $("btn-side-set").onclick = openSettingsModal;
   $("btn-close-set").onclick = () => $("ov-set").classList.remove("open");
   $("btn-cancel-set").onclick = () => $("ov-set").classList.remove("open");
   $("btn-save-set").onclick = () => {
+    ws.cfg.geminiKey = ($("gk-inp").value || "").trim();
+    ws.cfg.model = $("gm-inp").value || "gemini-2.5-flash";
     applyTheme($("th-inp").value);
     ws.cfg.system = $("s-inp").value;
     ws.cfg.temp = Number($("t-inp").value) || 0.7;
